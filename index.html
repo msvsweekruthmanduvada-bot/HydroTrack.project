@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LifeLog+ — Smart Digital Diary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-theme="light">
+  <header>
+    <h1>LifeLog+ — Smart Digital Diary</h1>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search entries..." />
+
+      <select id="filterCategory">
+        <option value="">All categories</option>
+      </select>
+
+      <button id="themeToggle">🌗</button>
+      <button id="exportBtn">Export TXT</button>
+      <button id="printBtn">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+
+      <!-- ENTRY FORM -->
+      <section class="card">
+        <form id="entryForm">
+          <input type="hidden" id="editingId" />
+
+          <div class="row">
+            <input id="title" type="text" placeholder="Title (optional)" />
+            <input id="date" type="date" />
+          </div>
+
+          <textarea id="content" placeholder="Write your entry..." required></textarea>
+
+          <div class="row">
+            <input id="tags" type="text" placeholder="Tags (comma separated)" />
+            <input id="category" type="text" placeholder="Category" />
+          </div>
+
+          <div class="row">
+            <select id="mood">
+              <option value="">No mood</option>
+              <option value="😀">Happy</option>
+              <option value="🙂">Content</option>
+              <option value="😕">Meh</option>
+              <option value="😔">Sad</option>
+              <option value="😡">Angry</option>
+            </select>
+
+            <button type="submit">Save Entry</button>
+            <button type="button" id="clearBtn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ENTRIES PANEL -->
+      <aside>
+        <div class="card">
+          <h3>Filters & Stats</h3>
+
+          <div class="chips">
+            <button id="showAll">Show All</button>
+            <button id="todayBtn">Today</button>
+            <button id="last7Btn">Last 7 Days</button>
+            <button id="moodsBtn">By Mood</button>
+          </div>
+
+          <div id="stats"></div>
+        </div>
+
+        <div class="card">
+          <h3>Entries</h3>
+          <div id="entries"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>LifeLog+ — Local diary powered by localStorage</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
